@@ -14,9 +14,11 @@ Pass absolute paths to every open-capture tool (`output`, `plan_path`, `screenpl
 > **Mandatory Approval Gate**: Never upload files, create branches, push commits, or edit a remote PR/MR description until the user has reviewed the local draft and explicitly approved sharing it.
 
 > [!IMPORTANT]
-> **Media goes in the PR/MR description, never in a comment.** When the PR/MR is not open yet, put the media in the description used to open it. If the repository has a PR/MR template (for example `.github/pull_request_template.md`, `.github/PULL_REQUEST_TEMPLATE/`, or `.gitlab/merge_request_templates/`), keep the template exactly as written and add only one `### Before / After` section.
+> **Media goes in the PR/MR description, never in a comment.** When the PR/MR is not open yet, put the media in the description used to open it. If the repository has a PR/MR template (for example `.github/pull_request_template.md`, `.github/PULL_REQUEST_TEMPLATE/`, or `.gitlab/merge_request_templates/`), keep the template exactly as written and add only one media section.
 
 ## 1. Choose the Presentation Layout
+
+Title the media section after what the change does: use `### Before / After` when it changes existing behavior and both states are shown, and `### Verification` when it adds new functionality with no previous state to compare.
 
 ### Single Demo Video or Screenshot
 
@@ -24,9 +26,9 @@ Provide a short 1-line summary above the media link or embed so reviewers know
 what to inspect:
 
 ```markdown
-### Before / After
+### Verification
 
-Demonstrates the updated filter bar clearing active selections in one click.
+Shows the new export button downloading the current view as CSV.
 
 <media-url-or-markdown-image>
 ```
@@ -77,5 +79,5 @@ commands:
 3. Confirm no unredacted tokens, secrets, or local filesystem paths appear in
    the media or Markdown caption.
 4. Preserve all existing PR/MR body sections when updating — append or replace
-   only the `### Before / After` section.
+   only that media section.
 5. Report the updated PR/MR URL and uploaded asset link(s) back to the user.

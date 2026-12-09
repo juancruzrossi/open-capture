@@ -585,7 +585,7 @@ describe("Stdio MCP Server (src/mcp/server.mjs & cli mcp)", () => {
       assert.equal(initRes.id, 1);
       assert.equal(initRes.result.protocolVersion, "2024-11-05");
       assert.equal(initRes.result.serverInfo.name, "open-capture");
-      assert.equal(initRes.result.serverInfo.version, "0.4.1");
+      assert.equal(initRes.result.serverInfo.version, "0.4.2");
       assert.ok(initRes.result.capabilities.tools);
 
       // 2. notifications/initialized (must not emit a response)

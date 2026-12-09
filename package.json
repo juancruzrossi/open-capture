@@ -1,6 +1,6 @@
 {
   "name": "open-capture",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Zero-dependency screen and browser capture, declarative screenplay renderer, screenshot annotator and MCP server for PR demos.",
   "license": "MIT",
   "author": "Juan Cruz Rossi",

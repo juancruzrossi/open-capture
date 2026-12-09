@@ -38,22 +38,23 @@ fails with `cannot set alt text on video`, so pass videos as a bare path:
 embeds each upload as a `https://github.com/user-attachments/assets/<uuid>` link.
 
 If `grep` exits `0`, copy `"$TMP_DIR/pr-body.md"` to
-`"$TMP_DIR/pr-body-updated.md"`, append or place the `### Before / After` section with
+`"$TMP_DIR/pr-body-updated.md"`, append or place the media section (`### Before / After` or `### Verification`) with
 the uploaded attachment URL or local reference, and run:
 
 ```bash
 cp "$TMP_DIR/pr-body.md" "$TMP_DIR/pr-body-updated.md"
-# Append your ### Before / After section to "$TMP_DIR/pr-body-updated.md", then:
+# Append your media section to "$TMP_DIR/pr-body-updated.md", then:
 gh pr edit <PR_NUMBER> --body-file "$TMP_DIR/pr-body-updated.md" --attach ./demo.webm
 ```
 
 When opening the PR, put the media in its initial description instead. Start
 from the repository's PR template when one exists, keep it as written, add only
-the `### Before / After` section referencing the local files, and attach them:
+the media section (`### Before / After` or `### Verification`) referencing the
+local files, and attach them:
 
 ```bash
 cp .github/pull_request_template.md "$TMP_DIR/pr-body.md"   # if the repo has one
-# Fill the template, then add the ### Before / After section, e.g.:
+# Fill the template, then add the media section, e.g. ### Before / After:
 # | ![Before](./before.png) | ![After](./after.png) |
 gh pr create --title "<title>" --body-file "$TMP_DIR/pr-body.md" \
   --attach ./before.png --attach ./after.png --attach ./demo.mp4
@@ -67,7 +68,7 @@ the uploaded asset URLs and appends any unreferenced attachment.
 When `--attach` is unavailable on stock `gh`:
 
 1. **User drag-and-drop (no Git repository storage)**: Provide the local draft
-   file path and the formatted `### Before / After` Markdown block to the user so they can
+   file path and the formatted media section Markdown to the user so they can
    drag and drop `demo.webm` (or `annotated.png`) directly into the GitHub PR
    description in their browser, which automatically mints a
    `https://github.com/user-attachments/assets/<uuid>` URL.

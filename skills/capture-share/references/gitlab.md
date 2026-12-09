@@ -64,7 +64,7 @@ string (e.g., `![demo](/uploads/<hash>/demo.webm)`), `full_path`, and `url`.
 
 ## Embedding & Updating the MR
 
-Assemble the `### Before / After` section (single item or 2-column comparison
+Assemble the media section (`### Before / After` or `### Verification`; single item or 2-column comparison
 table) in `"$TMP_DIR/mr-body-updated.md"` following [SKILL.md](../SKILL.md):
 
 - **Single video or image**: Paste the returned `.markdown` string directly.
@@ -86,7 +86,7 @@ jq -Rs '{description: .}' "$TMP_DIR/mr-body-updated.md" \
 
 When opening the MR, upload the files first and put the section in its initial
 description instead. Start from the repository's MR template when one exists,
-keep it as written, and add only the `### Before / After` section:
+keep it as written, and add only the media section:
 
 ```bash
 glab mr create --title "<title>" --description "$(cat "$TMP_DIR/mr-body.md")"

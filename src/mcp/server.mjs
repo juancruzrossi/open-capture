@@ -8,7 +8,7 @@ import { assessPrVisualChange } from "./pr-heuristics.mjs";
 
 export const SERVER_INFO = Object.freeze({
   name: "open-capture",
-  version: "0.4.1",
+  version: "0.4.2",
 });
 
 export const MAX_MCP_MESSAGE_BYTES = 16 * 1024 * 1024;
