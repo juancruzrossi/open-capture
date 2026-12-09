@@ -60,7 +60,9 @@ Keep the two time domains strictly separated:
   static accessibility-friendly camera is requested.
 - **Simplified Technical English (`ASD-STE100`) Captions (`edit.captions`)**:
   Write short, non-overlapping (`prev.end_ms <= next.start_ms`) captions (`<= 65`
-  characters, active voice, present tense, one concrete action per caption). Use
+  characters, active voice, present tense, one concrete action per caption).
+  Write captions and typing display text in English unless the user asks for
+  another language, even when the app or the conversation uses another one. Use
   printable ASCII (`0x20–0x7E`), accented Latin letters (`á é í ó ú ñ ü ç ¿ ¡` and their capitals) plus the 20 supported UI symbols
   (`⌘ ⇧ ⌥ ⌃ ⏎ ⌫ ⇥ ↑ ↓ ← → » • · — – … × ✓ ␣`). Example: `"Select the filter pill
   to clear active tags."`
