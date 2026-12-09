@@ -94,6 +94,21 @@ async function globalNodeModulesRoots() {
     });
     if (stdout.trim()) roots.push(stdout.trim());
   } catch {}
+  for (const dir of (process.env.PATH ?? "").split(path.delimiter).filter(Boolean)) {
+    roots.push(path.resolve(dir, "..", "lib", "node_modules"));
+  }
+  const home = os.homedir();
+  roots.push(
+    "/opt/homebrew/lib/node_modules",
+    "/usr/local/lib/node_modules",
+    "/home/linuxbrew/.linuxbrew/lib/node_modules",
+    path.join(home, ".npm-global", "lib", "node_modules"),
+    path.join(home, ".volta", "tools", "shared", "node_modules")
+  );
+  const nvmVersions = path.join(process.env.NVM_DIR || path.join(home, ".nvm"), "versions", "node");
+  try {
+    for (const version of fs.readdirSync(nvmVersions)) roots.push(path.join(nvmVersions, version, "lib", "node_modules"));
+  } catch {}
   return [...new Set(roots)].filter((root) => fs.existsSync(root));
 }
 
