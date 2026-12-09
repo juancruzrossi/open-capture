@@ -1,0 +1,12 @@
+{
+  "name": "open-capture",
+  "version": "0.4.1",
+  "description": "Record UI changes into PR-ready demo videos and Before/After screenshots: smooth zooms, captions, click ripples and privacy masks, rendered 100% locally.",
+  "author": {
+    "name": "Juan Cruz Rossi", "url": "https://github.com/juancruzrossi"
+  },
+  "homepage": "https://github.com/juancruzrossi/open-capture",
+  "repository": "https://github.com/juancruzrossi/open-capture",
+  "license": "MIT",
+  "keywords": ["demo", "video", "screenshot", "before-after", "pull-request", "playwright", "redaction", "mcp"]
+}

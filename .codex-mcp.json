@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "open-capture": {
+      "command": "node",
+      "args": ["./src/cli/index.mjs", "mcp"],
+      "cwd": ".",
+      "env": { "OPEN_CAPTURE_ABSOLUTE_PATHS": "1" }
+    }
+  }
+}

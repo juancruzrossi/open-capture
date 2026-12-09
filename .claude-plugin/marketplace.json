@@ -1,0 +1,13 @@
+{
+  "name": "open-capture",
+  "owner": {
+    "name": "Juan Cruz Rossi", "url": "https://github.com/juancruzrossi"
+  },
+  "plugins": [
+    {
+      "name": "open-capture",
+      "source": "./",
+      "description": "Record UI changes into PR-ready demo videos and Before/After screenshots."
+    }
+  ]
+}

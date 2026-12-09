@@ -1,0 +1,17 @@
+{
+  "name": "open-capture",
+  "version": "0.4.1",
+  "description": "Record UI changes into PR-ready demo videos and Before/After screenshots.",
+  "author": { "name": "Juan Cruz Rossi", "url": "https://github.com/juancruzrossi" },
+  "homepage": "https://github.com/juancruzrossi/open-capture",
+  "repository": "https://github.com/juancruzrossi/open-capture",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": "./.codex-mcp.json",
+  "interface": {
+    "displayName": "Open Capture",
+    "shortDescription": "PR demo videos and Before/After screenshots",
+    "developerName": "Juan Cruz Rossi",
+    "category": "Coding"
+  }
+}

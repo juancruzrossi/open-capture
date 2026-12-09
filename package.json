@@ -1,0 +1,43 @@
+{
+  "name": "open-capture",
+  "version": "0.4.1",
+  "description": "Zero-dependency screen and browser capture, declarative screenplay renderer, screenshot annotator and MCP server for PR demos.",
+  "license": "MIT",
+  "author": "Juan Cruz Rossi",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/juancruzrossi/open-capture.git"
+  },
+  "homepage": "https://github.com/juancruzrossi/open-capture#readme",
+  "bugs": {
+    "url": "https://github.com/juancruzrossi/open-capture/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/cli/index.mjs",
+    "./cdp-recorder": "./src/helpers/cdp-recorder.mjs",
+    "./web-recorder": "./src/helpers/web-recorder.mjs"
+  },
+  "bin": {
+    "open-capture": "./src/cli/index.mjs"
+  },
+  "files": [
+    "src/",
+    "skills/",
+    ".mcp.json",
+    ".claude-plugin/",
+    ".opencode/",
+    ".codex-plugin/",
+    ".codex-mcp.json",
+    ".agents/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": ["capture", "screen-recording", "demo-video", "pull-request", "ffmpeg", "playwright", "mcp", "claude-code", "opencode"]
+}
