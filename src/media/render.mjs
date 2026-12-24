@@ -216,6 +216,7 @@ export async function renderScreenplay(screenplayPathOrObj, outputPath, options 
     durationMs: srcDurationMs,
   });
 
+  const resampleCache = {};
   let encodeFailed = false;
   try {
     // Write frame 0 cover
@@ -246,6 +247,7 @@ export async function renderScreenplay(screenplayPathOrObj, outputPath, options 
         sourceState,
         screenplay: timeline.screenplay,
         timeline,
+        resampleCache,
       });
       await encoder.writeFrame(outRgba);
     }
