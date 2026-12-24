@@ -629,3 +629,40 @@ test('stitchComparisonPng stitches two PNGs of different heights into a valid la
   assert.ok(leftSample[0] > 180 && leftSample[1] < 110, `Expected left panel reddish, got ${leftSample}`);
   assert.ok(rightSample[1] > 150 && rightSample[0] < 100, `Expected right panel greenish, got ${rightSample}`);
 });
+
+test('composeFrame reuses a resampled frame only while the pixels, redactions and camera hold still', () => {
+  const w = 80;
+  const h = 60;
+  const still = makeSolidRgba(w, h, 200, 200, 200);
+  paintRect(still, w, h, 20, 20, 15, 10, 30, 60, 90);
+  const changed = new Uint8Array(still);
+  paintRect(changed, w, h, 40, 30, 6, 6, 250, 10, 10);
+  const screenplay = {
+    edit: {
+      clips: [{ start_ms: 0, end_ms: 4000 }],
+      camera: [
+        { at_ms: 0, zoom: 1.5, center: { x: 40, y: 30 } },
+        { at_ms: 3000, zoom: 2, center: { x: 30, y: 25 } },
+      ],
+      captions: [{ start_ms: 0, end_ms: 800, text: 'Hi' }],
+      redactions: [{ start_ms: 1000, end_ms: 2000, rect: { x: 20, y: 20, width: 15, height: 10 } }],
+    },
+  };
+  const resampleCache = {};
+  const frames = [
+    [0, still],
+    [400, new Uint8Array(still)],
+    [900, still],
+    [1500, still],
+    [1600, new Uint8Array(still)],
+    [2200, still],
+    [2400, changed],
+    [3200, changed],
+    [3300, changed],
+  ];
+  for (const [storyMs, srcRgba] of frames) {
+    const params = { srcRgba, srcW: w, srcH: h, dstW: 80, dstH: 60, storyMs, storyDurationMs: 4000, screenplay };
+    const cached = composeFrame({ ...params, resampleCache });
+    assert.deepEqual(cached, composeFrame(params), `frame at ${storyMs}ms`);
+  }
+});

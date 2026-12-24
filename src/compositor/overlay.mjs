@@ -986,6 +986,23 @@ function inferStoryDurationFromClips(clips) {
 }
 
 /**
+ * Resamples a frame, or copies the previous result when the source pixels and the camera did not change.
+ * Screen recordings hold still most of the time, and comparing pixels is far cheaper than resampling them.
+ * The caller owns `cache` (an empty object) and must keep it to one render.
+ */
+function resampleWithReuse(cache, src, srcW, srcH, viewRect, dstW, dstH) {
+  if (!cache) return resampleBicubicRGBA(src, srcW, srcH, viewRect, dstW, dstH);
+  const key = [srcW, srcH, viewRect.left, viewRect.top, viewRect.width, viewRect.height, dstW, dstH].join();
+  if (cache.key !== key || Buffer.compare(cache.src, src) !== 0) {
+    cache.out = resampleBicubicRGBA(src, srcW, srcH, viewRect, dstW, dstH);
+    cache.src = src;
+    cache.key = key;
+  }
+  // Overlays are drawn on the returned frame, so never hand out the cached one.
+  return new Uint8Array(cache.out);
+}
+
+/**
  * Compose one video story frame from raw recording RGBA pixels.
  *
  * @param {{
@@ -999,6 +1016,7 @@ function inferStoryDurationFromClips(clips) {
  *   screenplay: object,
  *   timeline?: object | null,
  *   storyDurationMs?: number,
+ *   resampleCache?: object | null,
  * }} params
  * @returns {Uint8Array}
  */
@@ -1013,6 +1031,7 @@ export function composeFrame({
   screenplay,
   timeline = null,
   storyDurationMs,
+  resampleCache = null,
 }) {
   const edit = screenplay?.edit ?? {};
   const effectiveStoryDurationMs =
@@ -1045,7 +1064,7 @@ export function composeFrame({
     width: srcW,
     height: srcH,
   });
-  const rgba = resampleBicubicRGBA(workSrc, srcW, srcH, viewRect, dstW, dstH);
+  const rgba = resampleWithReuse(resampleCache, workSrc, srcW, srcH, viewRect, dstW, dstH);
 
   const transform = {
     left: viewRect.left,
