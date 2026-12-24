@@ -712,6 +712,8 @@ export function createVideoFrameReader(videoPath, { width, height, fps, duration
 /**
  * Spawns a single FFmpeg encoder process accepting raw RGBA frames on stdin.
  * Supports WebM (VP9 + Opus), MP4 (H.264 + AAC), and 2-pass palette GIF.
+ * `intermediate` trades WebM file size for speed, for raw captures that `render` encodes again. `-static-thresh`
+ * keeps still areas identical between frames.
  */
 export function createVideoEncoder(outputPath, options) {
   const {
@@ -829,7 +831,7 @@ export function createVideoEncoder(outputPath, options) {
       "-row-mt",
       "1",
       "-cpu-used",
-      "4",
+      ...(options.intermediate ? ["5", "-deadline", "realtime", "-static-thresh", "1000"] : ["4"]),
       "-pix_fmt",
       "yuv420p"
     );
