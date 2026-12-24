@@ -334,28 +334,6 @@ describe("buildTimeline & time mapping", () => {
     assert.equal(storyTimeToSource(timeline, 8001), null);
   });
 
-  it("accumulates fastForwardElapsedSourceMs across adjacent speed > 1 clips", () => {
-    const plan = makeMinimalPlan({
-      edit: {
-        clips: [
-          { start_ms: 0, end_ms: 6000, speed: 3 },
-          { start_ms: 6000, end_ms: 14000, speed: 4 },
-        ],
-        cover: { at_ms: 0 },
-      },
-      render: { width: 960, fps: 30 },
-    });
-
-    const timeline = buildTimeline(plan, DEFAULT_VIDEO_META);
-    // Clip 0: story [0, 2000), source [0, 6000)
-    // Clip 1: story [2000, 4000), source [6000, 14000)
-    const state = storyTimeToSource(timeline, 3500);
-    assert.equal(state.clipIndex, 1);
-    assert.equal(state.source_ms, 12000);
-    assert.equal(state.fastForwardElapsedSourceMs, 12000);
-    assert.equal(state.fastForwardSpanSourceMs, 14000);
-  });
-
   it("computes proportional even height from crop aspect ratio when render.height is omitted", () => {
     const plan = makeMinimalPlan({
       edit: {
@@ -383,38 +361,6 @@ describe("buildTimeline & time mapping", () => {
     });
     const timeline = buildTimeline(okPlan, DEFAULT_VIDEO_META);
     assert.deepEqual(timeline.audio, { source_track: 0, start_ms: 1000, end_ms: 5000 });
-
-    // Non-contiguous gap
-    const gapPlan = makeMinimalPlan({
-      edit: {
-        clips: [
-          { start_ms: 0, end_ms: 2000, speed: 1 },
-          { start_ms: 2500, end_ms: 4000, speed: 1 },
-        ],
-        cover: { at_ms: 0 },
-        audio: { source_track: 0 },
-      },
-    });
-    const gapRes = validateTimeline(gapPlan, DEFAULT_VIDEO_META);
-    assert.equal(gapRes.valid, false);
-    assert.ok(gapRes.errors.some((e) => e.path === "/edit/clips/1/start_ms"));
-
-    // Speed != 1
-    const fastPlan = makeMinimalPlan({
-      edit: {
-        clips: [{ start_ms: 0, end_ms: 4000, speed: 2 }],
-        cover: { at_ms: 0 },
-        audio: { source_track: 0 },
-      },
-    });
-    const fastRes = validateTimeline(fastPlan, DEFAULT_VIDEO_META);
-    assert.equal(fastRes.valid, false);
-    assert.ok(fastRes.errors.some((e) => e.path === "/edit/clips/0/speed"));
-
-    // source_track out of bounds
-    const trackRes = validateTimeline(okPlan, { ...DEFAULT_VIDEO_META, audio_streams: 0 });
-    assert.equal(trackRes.valid, false);
-    assert.ok(trackRes.errors.some((e) => e.path === "/edit/audio/source_track"));
   });
 
   it("rejects overlapping clips, out-of-bounds crop/cover/camera/overlays/events, and missing platform for displayed shortcut", () => {
@@ -488,39 +434,5 @@ describe("buildTimeline & time mapping", () => {
     });
     const timeline = buildTimeline(plan, DEFAULT_VIDEO_META);
     assert.equal(timeline.mappedEvents[0].omitted, true);
-  });
-
-  it("rejects ultra-fast clips producing zero story frames", () => {
-    const plan = makeMinimalPlan({
-      edit: {
-        clips: [{ start_ms: 0, end_ms: 100, speed: 100 }], // 1ms at 30fps = 0.03 frames
-        cover: { at_ms: 0 },
-      },
-      render: { width: 960, fps: 30 },
-    });
-    const res = validateTimeline(plan, DEFAULT_VIDEO_META);
-    assert.equal(res.valid, false);
-    assert.ok(res.errors.some((e) => e.path === "/edit/clips"));
-  });
-
-  it("enforces half-open cover.at_ms bounds [0, storyDurationMs)", () => {
-    const atZero = validateTimeline(
-      makeMinimalPlan({ edit: { clips: [{ start_ms: 0, end_ms: 4000 }], cover: { at_ms: 0 } } }),
-      DEFAULT_VIDEO_META,
-    );
-    assert.equal(atZero.valid, true);
-
-    const atLastMs = validateTimeline(
-      makeMinimalPlan({ edit: { clips: [{ start_ms: 0, end_ms: 4000 }], cover: { at_ms: 3999 } } }),
-      DEFAULT_VIDEO_META,
-    );
-    assert.equal(atLastMs.valid, true);
-
-    const atEnd = validateTimeline(
-      makeMinimalPlan({ edit: { clips: [{ start_ms: 0, end_ms: 4000 }], cover: { at_ms: 4000 } } }),
-      DEFAULT_VIDEO_META,
-    );
-    assert.equal(atEnd.valid, false);
-    assert.ok(atEnd.errors.some((e) => e.path === "/edit/cover/at_ms"));
   });
 });

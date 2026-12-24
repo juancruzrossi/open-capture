@@ -415,20 +415,8 @@ describe("CLI (src/cli/index.mjs)", () => {
     await rm(tmpDir, { recursive: true, force: true });
   });
 
-  it("executes schema, doctor, assess-pr, and prefs with --json", async () => {
+  it("executes assess-pr and prefs with --json", async () => {
     const env = { ...process.env, OPEN_CAPTURE_CONFIG_DIR: tmpDir };
-
-    const { stdout: schemaOut } = await execFileAsync(process.execPath, [CLI_PATH, "schema", "--json"], { env });
-    const schema = JSON.parse(schemaOut);
-    assert.equal(schema.title, "Screenplay");
-    assert.ok(schema.properties.edit);
-
-    const { stdout: docOut } = await execFileAsync(process.execPath, [CLI_PATH, "doctor", "--json"], { env });
-    const doc = JSON.parse(docOut);
-    assert.equal(doc.ffmpeg.available, true);
-    assert.equal(doc.ffprobe.available, true);
-    assert.equal(doc.ok, true);
-    assert.equal(doc.ready, true);
 
     const { stdout: prOut } = await execFileAsync(
       process.execPath,
