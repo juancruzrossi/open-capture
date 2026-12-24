@@ -795,6 +795,7 @@ export async function encodeCdpCapture(manifestPath, outputWebmPath, options = {
     height: videoH,
     fps,
     format,
+    intermediate: true,
   });
 
   let emittedFrames = 0;
